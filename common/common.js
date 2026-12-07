@@ -90,7 +90,8 @@ export function labels(camera, stage) {
     },
     update() {
       const w = stage.clientWidth, h = stage.clientHeight, cp = camera.position, placed = [];
-      for (const it of items) {
+      const ord = items.filter(i => i.el.classList.contains("k")).concat(items.filter(i => !i.el.classList.contains("k")));
+      for (const it of ord) {
         const dist = cp.distanceTo(it.pos);
         v.copy(it.pos).project(camera);
         let vis = it.show && v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && dist >= it.minDist && dist <= it.maxDist;
